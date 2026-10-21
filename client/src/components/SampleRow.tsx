@@ -8,10 +8,19 @@ interface SampleRowProps {
   onStopReplay: () => void;
   isReplaying: boolean;
   trackingError: string | null;
+  /** True when characters are recognised in the browser rather than on the server. */
+  onDevice: boolean;
+}
+
+/** What actually leaves the browser, which depends on where recognition runs and the script. */
+function privacyLine(onDevice: boolean, language: Language): string {
+  if (!onDevice) return "Video never leaves your browser. Hand tracking runs on your device; each character's stroke image is sent to the server for recognition.";
+  if (language === "bn") return "Video never leaves your browser. Hand tracking and recognition run on your device, and nothing you write is sent.";
+  return "Video never leaves your browser. Hand tracking and recognition run on your device; only the recognised text is sent, for spelling correction.";
 }
 
 /** "Replay a sample" plus the privacy line — the first thing a visitor can click. */
-export default function SampleRow({ language, onReplay, onStopReplay, isReplaying, trackingError }: SampleRowProps) {
+export default function SampleRow({ language, onReplay, onStopReplay, isReplaying, trackingError, onDevice }: SampleRowProps) {
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
       <div className="flex items-center gap-1.5">
@@ -40,7 +49,7 @@ export default function SampleRow({ language, onReplay, onStopReplay, isReplayin
 
       <p className="ml-auto inline-flex items-center gap-1.5 text-[11px] text-text-2">
         <ShieldCheck className="h-3.5 w-3.5 text-ok/80" />
-        Video never leaves your browser. Hand tracking runs on-device; only stroke images are sent.
+        {privacyLine(onDevice, language)}
       </p>
 
       {trackingError && (

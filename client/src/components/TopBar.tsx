@@ -99,13 +99,14 @@ export default function TopBar({
   const cameraOn = inputSource === "camera";
 
   return (
-    <header className="flex h-14 shrink-0 items-center gap-3 overflow-x-auto border-b border-line px-5 thin-scrollbar md:gap-4">
+    <header className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 border-b border-line px-4 py-2.5 thin-scrollbar sm:px-5 lg:h-14 lg:flex-nowrap lg:gap-4 lg:overflow-x-auto lg:py-0">
       <div className="flex shrink-0 items-baseline gap-2">
         <span className="font-display text-[22px] font-medium tracking-tight text-text-0">AirScript</span>
         <span className="hidden whitespace-nowrap text-[11px] text-text-2 xl:inline">air writing, on paper</span>
       </div>
 
-      <div className="mx-auto flex shrink-0 items-center gap-3">
+      {/* Below lg the controls get their own row (wrapping on phones) instead of scrolling off-screen. */}
+      <div className="order-last flex w-full flex-wrap items-center justify-center gap-2 sm:gap-3 lg:order-none lg:mx-auto lg:w-auto lg:shrink-0 lg:flex-nowrap">
         <ModeToggle mode={mode} onToggle={onModeToggle} />
         {mode === "writing" && <LanguageSwitch value={language} disabled={inputLocked} onChange={onLanguageChange} />}
         <InputSourceSwitch value={inputSource} trackingStatus={trackingStatus} disabled={inputLocked} onChange={onInputSourceChange} />
@@ -121,8 +122,8 @@ export default function TopBar({
         )}
       </div>
 
-      <div className="flex shrink-0 items-center gap-4">
-        <dl className="flex items-center gap-4 whitespace-nowrap text-xs">
+      <div className="ml-auto flex shrink-0 items-center gap-3 sm:gap-4 lg:ml-0">
+        <dl className="flex items-center gap-3 whitespace-nowrap text-xs sm:gap-4">
           <div className="flex items-center gap-2" title={recognition.title}>
             <dt className="hidden text-text-2 xl:inline">Recognition</dt>
             <dd className="flex items-center gap-1.5 text-text-1">
@@ -151,7 +152,7 @@ export default function TopBar({
           onClick={onShortcutsToggle}
           aria-pressed={showShortcuts}
           title="Keyboard shortcuts (?)"
-          className={`rounded-md p-1.5 transition-ui ${showShortcuts ? "bg-desk-2 text-text-0" : "text-text-2 hover:text-text-1"}`}
+          className={`hidden rounded-md p-1.5 transition-ui sm:block ${showShortcuts ? "bg-desk-2 text-text-0" : "text-text-2 hover:text-text-1"}`}
         >
           <Keyboard className="h-4 w-4" />
         </button>

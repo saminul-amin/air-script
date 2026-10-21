@@ -393,7 +393,7 @@ export default function App() {
             />
           )}
 
-          {!recording && <SampleRow language={language} onReplay={handleReplay} onStopReplay={replay.stop} isReplaying={replay.isPlaying} trackingError={tracking.error} />}
+          {!recording && <SampleRow language={language} onReplay={handleReplay} onStopReplay={replay.stop} isReplaying={replay.isPlaying} trackingError={tracking.error} onDevice={local.status === "ready" || local.status === "loading"} />}
         </div>
 
         {/* Right column: collapses to nothing until there is content */}

@@ -77,7 +77,10 @@ export function render(): { source: string; images: Record<string, Buffer> } {
 export function isStale(): string[] {
   const { source, images } = render();
   const stale: string[] = [];
-  if (!fs.existsSync(OUT) || fs.readFileSync(OUT, "utf-8") !== source) stale.push(path.relative(process.cwd(), OUT));
+  // Compare with line endings normalised: a Windows checkout with core.autocrlf
+  // turns the committed LF file into CRLF without changing its content.
+  const current = fs.existsSync(OUT) ? fs.readFileSync(OUT, "utf-8").replace(/\r\n/g, "\n") : null;
+  if (current !== source) stale.push(path.relative(process.cwd(), OUT));
   for (const [name, bytes] of Object.entries(images)) {
     const target = path.join(ASSETS, name);
     if (!fs.existsSync(target) || !fs.readFileSync(target).equals(bytes)) stale.push(path.relative(process.cwd(), target));
