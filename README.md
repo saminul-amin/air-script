@@ -6,7 +6,7 @@ in Bengali (বাংলা). Hand tracking (MediaPipe) and character recognitio
 Runtime Web) both run in the browser; only the recognised characters go to
 the server, for correction.
 
-**Try it:** [https://airscript-frontend.vercel.app](https://airscript-frontend.vercel.app)
+**Try it:** [https://airscript-frontend-two.vercel.app](https://airscript-frontend-two.vercel.app)
 — no webcam needed. Draw with the mouse, or press *Replay a sample* and the app
 demonstrates itself. Hand tracking is an opt-in upgrade ("Use your hand instead").
 
@@ -54,7 +54,7 @@ the gateway is still the path exercised by the local setup and its tests.
 
 | Tier | URL | Notes |
 |------|-----|-------|
-| Frontend | https://airscript-frontend.vercel.app | Vercel. Deployed with the Vercel CLI, not from git: the live site is whatever was last pushed with `vercel --prod`. Last deployed 22 October 2026 (on-device recognition, Bengali and the How it works panel since 17 October); the models and the ONNX Runtime WASM are served brotli-compressed from Vercel's CDN. |
+| Frontend | https://airscript-frontend-two.vercel.app | Vercel. Deployed with the Vercel CLI, not from git: the live site is whatever was last pushed with `vercel --prod`. Moved to a new Vercel account on 15 November 2026 (previously airscript-frontend.vercel.app). On-device recognition, Bengali and the How it works panel since 17 October; the models and the ONNX Runtime WASM are served brotli-compressed from Vercel's CDN. |
 | AI service | [saminul-amin-airscript-backend.hf.space/docs](https://saminul-amin-airscript-backend.hf.space/docs) (interactive API docs) | Hugging Face Space, free CPU tier. **Sleeps when idle**: the first request after a quiet period takes up to a minute. Recognition does not depend on it; correction waits for it and the app says so. A daily Vercel cron (`client/api/keep-warm.js`) pings `/health` so it idles less. `GET /health` reports whether trained weights are loaded. |
 
 ## Recognition on your device
